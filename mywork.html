@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Work — Johnathan Hunter</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <span class="nav-brand">Johnathan Hunter</span>
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="mywork.html" class="active">My Work</a></li>
+        <li><a href="tableau.html">Tableau Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="page-hero">
+    <h1>My Work</h1>
+    <p class="subtitle">Projects &amp; Tools</p>
+    <div class="hero-divider"></div>
+  </header>
+
+  <!-- Work Content -->
+  <main>
+    <div class="container">
+      <div class="work-section">
+
+        <section>
+          <h2 class="section-heading">Featured Project</h2>
+
+          <article class="project-card">
+            <div class="project-card-header">
+              <h3>Automated File Compiler</h3>
+              <span class="project-tag">Alteryx</span>
+            </div>
+
+            <div class="project-card-body">
+              <p>
+                This project is a workflow built in Alteryx that automates the batch compiling of
+                files — consolidating or merging multiple source files into a single, organized
+                output. The tool eliminates a previously manual, time-intensive process by
+                orchestrating file ingestion, standardization, and output in a repeatable pipeline.
+              </p>
+              <p>
+                By automating batch file compilation, the workflow significantly reduces processing
+                time and the risk of human error, allowing attention to shift toward higher-value
+                analysis rather than data wrangling.
+              </p>
+
+              <!-- ========================================================
+                   TODO: Replace this block with real project content.
+                   Add here:
+                     - A more detailed description of the workflow logic
+                     - A screenshot of the Alteryx canvas (img tag below)
+                     - A link to the workflow file or documentation
+                   ======================================================== -->
+              <div class="placeholder-block">
+                <div class="placeholder-label">&#9998; Placeholder — Update Before Publishing</div>
+                <p>Add a longer project description, a screenshot of the Alteryx workflow, and/or a link to the file once available. Remove this box when done.</p>
+              </div>
+
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Space for additional projects -->
+        <section>
+          <h2 class="section-heading">More Projects</h2>
+          <div class="placeholder-block">
+            <div class="placeholder-label">&#9998; Placeholder — Add Projects Here</div>
+            <p>Additional projects can be added here as they are completed. Duplicate the <code>project-card</code> block above for each new one.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Johnathan Hunter &nbsp;·&nbsp; <a href="mailto:jhunter@byu.edu">jhunter@byu.edu</a> &nbsp;·&nbsp; Provo, Utah</p>
+  </footer>
+
+</body>
+</html>
