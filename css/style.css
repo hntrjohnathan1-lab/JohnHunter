@@ -1,0 +1,608 @@
+/* ============================================================
+   Johnathan Hunter — Portfolio
+   BYU Navy + White + Brass Accent
+   Fonts: Libre Baskerville (headings) / Inter (body)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:      #002E5D;
+  --navy-dark: #001f40;
+  --white:     #FFFFFF;
+  --offwhite:  #F5F5F0;
+  --brass:     #9A7B3A;
+  --brass-lt:  #C4A05A;
+  --text:      #1A1A1A;
+  --text-muted:#555555;
+  --border:    #DDD9D0;
+  --max-w:     860px;
+  --gap:       2rem;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--white);
+}
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--brass); }
+
+img { max-width: 100%; display: block; }
+
+/* ── Navigation ── */
+.site-nav {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+}
+
+.nav-brand {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.82);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  border-radius: 3px;
+  transition: color 0.18s, background 0.18s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+  background: rgba(255,255,255,0.12);
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid var(--brass-lt);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Hamburger (mobile) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: 0.3s;
+}
+
+/* ── Page Hero ── */
+.page-hero {
+  background: var(--navy);
+  color: var(--white);
+  padding: 4rem 1.5rem 3.5rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.page-hero .subtitle {
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--brass-lt);
+  margin: 1.2rem auto 0;
+}
+
+/* ── Main Container ── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Section Headings ── */
+.section-heading {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.01em;
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--brass);
+  display: inline-block;
+}
+
+section + section { margin-top: 3rem; }
+
+/* ── About Page ── */
+.about-section {
+  padding: 3.5rem 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-bio p {
+  color: var(--text);
+  font-size: 1.03rem;
+  line-height: 1.8;
+  margin-bottom: 1.4rem;
+}
+
+.about-bio p:last-child { margin-bottom: 0; }
+
+.about-links {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: var(--white);
+  border: 2px solid var(--navy);
+}
+.btn-primary:hover {
+  background: var(--navy-dark);
+  color: var(--white);
+  border-color: var(--navy-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+.btn-secondary:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.about-info-card {
+  background: var(--offwhite);
+  border-left: 3px solid var(--brass);
+  padding: 1.75rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.about-info-card h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.info-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.info-value {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.info-value a {
+  color: var(--navy);
+  font-weight: 500;
+}
+.info-value a:hover { color: var(--brass); }
+
+/* ── Resume Page ── */
+.resume-section { padding: 3.5rem 0; }
+
+.resume-block { margin-bottom: 2.4rem; }
+
+.resume-entry {
+  border-left: 3px solid var(--border);
+  padding-left: 1.25rem;
+  margin-bottom: 1.75rem;
+  transition: border-color 0.2s;
+}
+
+.resume-entry:hover { border-left-color: var(--brass); }
+
+.resume-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.15rem;
+}
+
+.entry-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.entry-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.entry-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  font-weight: 400;
+}
+
+.entry-sub em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.entry-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.entry-bullets li {
+  font-size: 0.93rem;
+  color: var(--text);
+  padding: 0.22rem 0 0.22rem 1.1rem;
+  position: relative;
+  line-height: 1.6;
+}
+
+.entry-bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--brass);
+  font-weight: 700;
+}
+
+.todo-bullet {
+  color: var(--brass) !important;
+  font-style: italic;
+}
+.todo-bullet::before { color: var(--brass) !important; }
+
+.skills-list {
+  font-size: 0.93rem;
+  color: var(--text);
+  line-height: 1.7;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--border);
+}
+
+/* ── My Work Page ── */
+.work-section { padding: 3.5rem 0; }
+
+.project-card {
+  background: var(--offwhite);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.project-card-header {
+  background: var(--navy);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-card-header h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.2rem;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.project-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--brass);
+  color: var(--white);
+  padding: 0.22rem 0.65rem;
+  border-radius: 2px;
+}
+
+.project-card-body {
+  padding: 1.75rem 2rem;
+}
+
+.project-card-body p {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.project-card-body p:last-child { margin-bottom: 0; }
+
+.placeholder-block {
+  background: var(--white);
+  border: 2px dashed var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.placeholder-block p {
+  color: var(--text-muted) !important;
+  font-style: italic;
+  font-size: 0.88rem !important;
+  margin: 0 !important;
+}
+
+.placeholder-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  background: #FFF8EC;
+  border: 1px solid var(--brass);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Tableau Page ── */
+.tableau-section { padding: 3.5rem 0; }
+
+.tableau-notice {
+  background: #FFF8EC;
+  border: 1px solid var(--brass);
+  border-radius: 4px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.tableau-notice-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.tableau-notice p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.tableau-notice strong { color: var(--text); }
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.viz-tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.viz-tile:hover {
+  box-shadow: 0 4px 18px rgba(0,46,93,0.1);
+  border-color: var(--navy);
+}
+
+.viz-thumb {
+  height: 140px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viz-thumb-inner {
+  text-align: center;
+  opacity: 0.35;
+}
+
+.viz-thumb-inner svg { margin-bottom: 0.4rem; }
+
+.viz-thumb-inner span {
+  display: block;
+  color: var(--white);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.viz-content { padding: 1.1rem 1.25rem 1.3rem; }
+
+.viz-content h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.viz-content p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+.viz-placeholder-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  background: #FFF8EC;
+  border: 1px solid #D4B06A;
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+}
+
+/* ── Footer ── */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  padding: 1.6rem 1.5rem;
+  font-size: 0.82rem;
+  margin-top: 4rem;
+}
+
+.site-footer a {
+  color: rgba(255,255,255,0.7);
+}
+.site-footer a:hover { color: var(--brass-lt); }
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background: var(--navy-dark);
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0;
+    font-size: 0.9rem;
+  }
+
+  .nav-links a.active {
+    border-bottom: none;
+    border-left: 3px solid var(--brass-lt);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .resume-entry-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-card-header {
+    flex-wrap: wrap;
+  }
+
+  .page-hero { padding: 2.75rem 1.25rem 2.25rem; }
+}
+
+@media (max-width: 400px) {
+  .section-heading { font-size: 1.15rem; }
+  .about-links { flex-direction: column; }
+  .btn { text-align: center; }
+}
